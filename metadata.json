@@ -1,0 +1,6 @@
+{
+  "name": "Türkçe 6 · Akıllı Tahta",
+  "description": "6. sınıf Türkçe müfredatının tüm temalarını, etkileşimli tahta araçlarını ve sınıf içi mini oyunları içeren öğretmen uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

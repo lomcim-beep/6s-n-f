@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
+  Download,
   Gamepad2,
   Moon,
   PenTool,
@@ -10,12 +11,14 @@ import {
   VolumeX,
   Wrench,
 } from 'lucide-react';
+import heroClassroomImg from './assets/images/turkish_classroom_board_1796969888012.jpg';
 import { CurriculumView } from './components/CurriculumView';
 import { GamesHub } from './components/GamesHub';
 import { SmartboardToolsView } from './components/SmartboardToolsView';
 import { WhiteboardCanvas } from './components/WhiteboardCanvas';
 import { CURRICULUM_THEMES } from './data/curriculumData';
 import { BoardFontScale, TeamState } from './types/curriculum';
+import { downloadStandaloneHtml } from './utils/exportHtml';
 import { soundFX } from './utils/sound';
 
 type NavTab = 'overview' | 'curriculum' | 'games' | 'tools';
@@ -299,6 +302,16 @@ export default function App() {
               )}
               <span>{isDark ? 'Aydınlık' : 'Kara Tahta'}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => downloadStandaloneHtml('turkce-6-akilli-tahta.html')}
+              className="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-blue-700 dark:text-sky-400 hover:bg-blue-50 dark:hover:bg-sky-950/40 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              title="Tek dosya HTML olarak indir"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>HTML İndir</span>
+            </button>
           </div>
         </div>
       </div>
@@ -351,7 +364,7 @@ export default function App() {
               <div className="lg:col-span-5 bg-slate-100 dark:bg-slate-950 min-h-[260px]">
                 {!heroImgFailed ? (
                   <img
-                    src="/src/assets/images/turkish_classroom_board_1796969888012.jpg"
+                    src={heroClassroomImg}
                     alt="Türkçe dersi çalışma masası ve kitap"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}

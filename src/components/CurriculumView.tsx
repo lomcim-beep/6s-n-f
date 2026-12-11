@@ -8,11 +8,11 @@ import {
   EyeOff,
   HelpCircle,
   Lightbulb,
-  Maximize2,
   Presentation,
   X,
   XCircle,
 } from 'lucide-react';
+import literatureQuillImg from '../assets/images/literature_quill_art_1796969889334.jpg';
 import { CURRICULUM_THEMES } from '../data/curriculumData';
 import { BoardFontScale, TeamState } from '../types/curriculum';
 import { soundFX } from '../utils/sound';
@@ -366,7 +366,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   <div className="md:col-span-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 flex flex-col">
                     {!imgError ? (
                       <img
-                        src="/src/assets/images/literature_quill_art_1796969889334.jpg"
+                        src={literatureQuillImg}
                         alt="Okuma metni illüstrasyonu"
                         referrerPolicy="no-referrer"
                         onError={() => setImgError(true)}

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Download,
+  FileCode2,
   Maximize2,
   Minimize2,
   Minus,
@@ -18,6 +20,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BoardFontScale, TeamState } from '../types/curriculum';
+import { downloadStandaloneHtml } from '../utils/exportHtml';
 import { soundFX } from '../utils/sound';
 
 interface SmartboardToolsViewProps {
@@ -490,6 +493,42 @@ export const SmartboardToolsView: React.FC<SmartboardToolsViewProps> = ({
                 {currentNamePick ?? 'İsim Bekleniyor'}
               </div>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* GitHub Pages & Standalone HTML Export */}
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <FileCode2 className="w-5 h-5 text-blue-600 dark:text-sky-400 mt-1 shrink-0" />
+            <div className="space-y-1">
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                GitHub Pages ve Tek Dosya HTML İndirme
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+                Uygulamayı tüm müfredat, oyunlar ve görseller içinde gömülü tek bir HTML dosyası olarak bilgisayarınıza indirebilirsiniz. GitHub’da yayınlamak için indirilen dosyayı doğrudan depo ana dizinine <code className="font-mono-nums font-semibold">index.html</code> adıyla yükleyip GitHub Pages’i açmanız yeterlidir.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => downloadStandaloneHtml('index.html')}
+              className="min-h-[48px] px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Download className="w-4 h-4" />
+              <span>GitHub için İndir (index.html)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadStandaloneHtml('turkce-6-akilli-tahta.html')}
+              className="min-h-[48px] px-5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Download className="w-4 h-4" />
+              <span>Çevrimdışı HTML İndir</span>
+            </button>
           </div>
         </div>
       </div>

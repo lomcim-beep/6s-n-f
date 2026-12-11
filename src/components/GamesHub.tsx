@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Disc3, Gamepad2, Layers, Puzzle, SearchCheck } from 'lucide-react';
+import wordWorkshopImg from '../assets/images/word_workshop_game_1796969888853.jpg';
 import { GameId, TeamState } from '../types/curriculum';
 import { AnlamCarkiGame } from './games/AnlamCarkiGame';
 import { EkKokGame } from './games/EkKokGame';
@@ -123,7 +124,7 @@ export const GamesHub: React.FC<GamesHubProps> = ({ teams, onAwardTeam }) => {
         <div className="lg:col-span-5 bg-slate-100 dark:bg-slate-950 min-h-[200px]">
           {!imgFailed ? (
             <img
-              src="/src/assets/images/word_workshop_game_1796969888853.jpg"
+              src={wordWorkshopImg}
               alt="Sınıf oyun blokları görseli"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
